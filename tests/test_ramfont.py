@@ -12,14 +12,14 @@ class RamFontTests(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from tools.valis_rebuild.cli import build_parser
         source = original_media("d88")
-        expected = "8481cbc1e9345288ad745b4dd7e5126e4528112e131ccaaf047c310ab90a5878"
+        expected = "afaf9c332ce45b985355a8dd0d084a074b72aa7752874b135df9379020cf1e74"
         with TemporaryDirectory() as out:
             args = build_parser().parse_args(["build", "--d88", str(source), "--out", out])
             report = args.handler(args)
             self.assertEqual(report["command"], "build")
             self.assertEqual(report["release"], "V.103")
             self.assertEqual(report["ips"]["sha256"],
-                             "7664aa952449f5c0c1f2bb9b0f0723fe6c5cfbcfd92b8907c3580e2d407c73fa")
+                             "725e1c055169e72e5f92ef7ef364326c0ca3fb6700edcf0b1d83d7bea50bb05d")
             self.assertEqual(Path(report["output"]["path"]), Path(out) / "valis_disk_a_V.103.d88")
             self.assertEqual(Path(report["ips"]["path"]), Path(out) / "valis_disk_a_V.103.ips")
             self.assertEqual({p.name for p in Path(out).iterdir()},

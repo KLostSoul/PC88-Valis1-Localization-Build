@@ -75,7 +75,7 @@ Event3:
     PUNCT "、"
     TEXT "우선 칭찬해주마"
     PUNCT "・・・"
-    TEXT " 용케도 베칸티까지 잘 도달했구나"
+    TEXT " 용케도베칸티까지 잘 도달했구나"
     PUNCT "。"
     CLEAR $00
     TEXT "간만에 즐거운 구경거리였지만"
@@ -235,7 +235,7 @@ Event3:
     CLEAR $00
     TEXT "이겨서 답을 찾고 말겠어"
     PUNCT "！"
-    TEXT " 모든 것을 나한테 맡긴"
+    TEXT " 모든 것을 나한테맡긴"
     PUNCT "、"
     TEXT "진짜 의도는"
     PUNCT "・・・"

@@ -140,7 +140,7 @@ Event1:
     SPEECH "있는"
     TEXT " "
     SPEECH "편이"
-    TEXT " "
+    TEXT ""
     SPEECH "낫겠네"
     PUNCT "・・・"
     MOTION $11,$21,$00
@@ -205,7 +205,7 @@ Event1:
     SPEECH "여기로"
     TEXT " "
     SPEECH "온"
-    TEXT " "
+    TEXT ""
     SPEECH "거야"
     MOTION $00,$23,$21,$00
     PUNCT "！？"
@@ -307,7 +307,7 @@ Event1:
     SPEECH "네가"
     TEXT " "
     SPEECH "무사하길"
-    TEXT " "
+    TEXT ""
     SPEECH "빌게"
     MOTION $11,$23,$21,$00
     PUNCT "。"

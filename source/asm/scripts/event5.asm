@@ -25,7 +25,7 @@ Event5:
     SPEECH "방금"
     TEXT " "
     SPEECH "전까지"
-    TEXT " "
+    TEXT ""
     SPEECH "싸우던"
     TEXT " "
     SPEECH "적이야"
@@ -215,7 +215,7 @@ Event5:
     MOTION $00,$21,$00
     TEXT " "
     SPEECH "난"
-    TEXT " "
+    TEXT ""
     SPEECH "친구라고"
     TEXT " "
     SPEECH "생각해"
@@ -357,7 +357,7 @@ Event5:
     SPEECH "남을"
     TEXT " "
     SPEECH "질투하고"
-    TEXT " "
+    TEXT ""
     SPEECH "시기하면서"
     PUNCT "、"
     SPEECH "남보다"
@@ -419,7 +419,7 @@ Event5:
     CLEAR $00
     TEXT "고민이나 마주치기 싫은 현실 같은"
     PUNCT "・・・"
-    TEXT " 사실 나도 이미 알고 있었어"
+    TEXT " 사실나도 이미 알고 있었어"
     PUNCT "・・・"
     LOAD $00,$7d
     CLEAR $00
@@ -509,7 +509,7 @@ Event5:
     SPEECH "이런"
     TEXT " "
     SPEECH "곳에서"
-    TEXT " "
+    TEXT ""
     SPEECH "죽게"
     TEXT " "
     SPEECH "되는"
@@ -571,7 +571,7 @@ Event5:
     PUNCT "・・"
     MOTION $00,$23,$00
     PUNCT "・"
-    TEXT " "
+    TEXT ""
     SPEECH "정말"
     TEXT " "
     SPEECH "너와"
@@ -696,7 +696,7 @@ Event5:
     PUNCT "。"
     TEXT "베칸타리아의 내 성으로"
     PUNCT "、"
-    TEXT "오게 되면 모든 것을 알게 될 것이다"
+    TEXT "오게 되면모든 것을 알게 될 것이다"
     PUNCT "・・・"
     TEXT " 느긋하게 기다리고 있으마"
     PUNCT "。"

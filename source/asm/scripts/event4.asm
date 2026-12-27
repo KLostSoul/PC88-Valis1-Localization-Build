@@ -91,7 +91,7 @@ Event4:
     TEXT " 못했어"
     PUNCT "・・・"
     MOTION $00,$21,$00
-    TEXT " 역시 사람은 겉모습만으로 알 수 없는 법이네"
+    TEXT " 역시사람은 겉모습만으로 알 수 없는 법이네"
     PUNCT "。"
     CLEAR $00
     SPEECH "레이코"
@@ -308,7 +308,7 @@ Event4:
     SPEECH "서로"
     TEXT " "
     SPEECH "죽여야"
-    TEXT " "
+    TEXT ""
     SPEECH "한다고"
     PUNCT "・・・！？"
     LOAD $00,$7a
@@ -399,7 +399,7 @@ Event4:
     SPEECH "다시"
     TEXT " "
     SPEECH "태어난"
-    TEXT " "
+    TEXT ""
     SPEECH "셈이니까"
     TEXT " "
     SPEECH "말야"

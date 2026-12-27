@@ -85,7 +85,7 @@ Event2:
     SPEECH "닿지"
     TEXT " "
     SPEECH "못하게"
-    TEXT " "
+    TEXT ""
     SPEECH "되어"
     PUNCT "・・・"
     TEXT " "
@@ -268,7 +268,7 @@ Event2:
     SPEECH "어둠"
     TEXT "”"
     SPEECH "의"
-    TEXT " "
+    TEXT ""
     SPEECH "영역이"
     TEXT " "
     SPEECH "급격히"
@@ -325,7 +325,7 @@ Event2:
     MOTION $00,$23,$21,$00
     TEXT "극들이 수없이 발생하는 것 또한"
     PUNCT "、"
-    TEXT "사람의 마음에 내재된“어둠”을 움"
+    TEXT "사람의마음에 내재된“어둠”을 움"
     MOTION $00,$23,$21,$00
     TEXT "직이는 "
     CLEAR $00
@@ -346,7 +346,7 @@ Event2:
     MOTION $00,$23,$21,$00
     TEXT "”라는 또 다른 차원에서 흘러나오고 있으며"
     PUNCT "、"
-    TEXT "그 원흉의 장본인은 바로"
+    TEXT "그 원흉의 장본인은바로"
     MOTION $00,$23,$21,$00
     TEXT " 암흑왕“로그레스”입니다"
     PUNCT "。"
@@ -718,7 +718,7 @@ Event2:
     SPEECH "베칸타만"
     TEXT " "
     SPEECH "커져갈"
-    TEXT " "
+    TEXT ""
     SPEECH "뿐"
     PUNCT "・・・"
     TEXT " "
@@ -763,10 +763,10 @@ Event2:
     PUNCT "・・・"
     TEXT "제가 한 말의 의미를"
     PUNCT "・・・"
-    TEXT " 당신은 아직 이해하지 못하겠지요"
+    TEXT " 당신은 아직이해하지 못하겠지요"
     PUNCT "・・・。"
     CLEAR $00
-    TEXT "하지만 싸움 속에서 그 의미를 깨달아 주리라 믿고 있습니다"
+    TEXT "하지만 싸움 속에서 그 의미를 깨달아 주리라믿고 있습니다"
     PUNCT "・・・"
     TEXT " 로그레스를 쓰러트릴 때까지"
     PUNCT "、"
