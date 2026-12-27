@@ -1,0 +1,99 @@
+[event 1]
+start 816 5142
+disk 1A2A0
+disk 1A6B0
+end 3121 tokens 678 first 849 maxHL 9C99
+gap 084D-0991 325
+gap 0DF2-13C6 1493
+gap 1443-27FF 5053
+gap 6500-8FFF 11008
+gap 90C0-967F 1472
+gap 9E80-EBFF 19840
+gap ED9D-FFFF 4707
+probe 7900 0 0 0 0 0
+probe A680 0 0 0 0 0
+probe C100 0 0 0 0 0
+[event 2]
+start 836 5244
+disk 1AAC0
+disk 1AED0
+disk 1B2E0
+disk 1B6F0
+end 3717 tokens 1654 first 877 maxHL A4F5
+gap 0992-0B8E 509
+gap 1570-1FFF 2704
+gap 212C-27FF 1748
+gap 5D00-90BF 13248
+gap 9180-967F 1280
+gap A680-BFFF 6528
+gap C002-EBFF 11262
+gap ED9D-FFFF 4707
+probe 7900 0 0 0 0 0
+probe A680 0 0 0 0 0
+probe C100 0 0 0 0 0
+[event 3]
+start 836 5344
+disk 1BB00
+disk 1BF10
+end 2962 tokens 985 first 868 maxHL 9E70
+gap 0992-0B8E 509
+gap 1443-1FFF 3005
+gap 217D-27FF 1667
+gap 5D00-917F 13440
+gap 9200-967F 1152
+gap 9E80-BFFF 8576
+gap C002-EBFF 11262
+gap ED9D-FFFF 4707
+probe 7900 0 0 0 0 0
+probe A680 0 0 0 0 0
+probe C100 0 0 0 0 0
+[event 4]
+start 816 5442
+disk 1C320
+disk 1C730
+end 2602 tokens 812 first 849 maxHL 9D94
+gap 084D-0B8E 834
+gap 0DF2-13C6 1493
+gap 144A-156F 294
+gap 15B9-27FF 4679
+gap 5500-91FF 15616
+gap 9300-967F 896
+gap 9E80-EBFF 19840
+gap ED9D-FFFF 4707
+probe 7900 0 0 0 0 0
+probe A680 0 0 0 0 0
+probe C100 0 0 0 0 0
+[event 5]
+start 837 5544
+disk 1CB40
+disk 1CF50
+disk 1D360
+end 4920 tokens 1382 first 874 maxHL A24E
+gap 084D-0B8E 834
+gap 12A9-13AC 260
+gap 1443-1FFF 3005
+gap 21B2-27FF 1614
+gap 7900-92FF 6656
+gap 9380-967F 768
+gap A280-BFFF 7552
+gap C002-EBFF 11262
+gap ED9D-FFFF 4707
+probe 7900 0 0 0 0 0
+probe A680 0 0 0 0 0
+probe C100 0 0 0 0 0
+[event 6]
+start 816 FF42
+disk 1D770
+end 1888 tokens 412 first 845 maxHL 99EA
+gap 084D-0B8E 834
+gap 0DF2-13C6 1493
+gap 1443-1FFF 3005
+gap 2400-27FF 1024
+gap 5D00-8FFF 13056
+gap 9080-91BF 320
+gap 9200-967F 1152
+gap 9A80-EBFF 20864
+gap ED9D-FFFF 4707
+probe 7900 0 0 0 0 0
+probe A680 0 0 0 0 0
+probe C100 0 0 0 0 0

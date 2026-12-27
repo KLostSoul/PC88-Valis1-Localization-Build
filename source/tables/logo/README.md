@@ -14,7 +14,7 @@
 
 ## 빌드 동작
 
-`build-d88`과 통합 `build`는 매번 PNG 여섯 장을 읽어 모든 그룹을 061F 또는 05CE
+`python -m tools.valis_rebuild build --d88 import`는 매번 PNG 여섯 장을 읽어 모든 그룹을 061F 또는 05CE
 source stream으로 인코딩한다. 디코딩 roundtrip과 원래 source 영역 길이를 확인한 뒤
 `ram-to-raw-map.csv`의 검증된 D88 payload 위치에 기록한다.
 

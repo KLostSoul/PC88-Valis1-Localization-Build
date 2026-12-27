@@ -1,0 +1,8 @@
+wait 3594 1 7F
+wait 3595 2 FF
+pause 3597 04D0 97BE 0 0
+pause 3717 04D3 97BE 120 0
+wait 3716 3 7F
+wait 3717 4 FF
+tone 28 28 145098
+result 9 1 28 28

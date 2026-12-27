@@ -1,80 +1,43 @@
-# PC-88 몽환전사 바리스 1 한글패치 빌드
+# PC-88 몽환전사 바리스 1 한글 패치 V.103
+
+원본 디스크 A에서 한글판 D88과 IPS를 만든다. 한글 476자는 디스크 A에 저장하고 장면마다 필요한 글리프를 RAM에 불러온다.
+
 <p align="center">
   <img src="image/Mugen_Senshi_Valis_Disk_A(K)0000.png">
 
 </p>
-이 빌드는 PC-88판 《몽환전사 바리스 1》의 원본 이미지를 한글 패치로 적용하는 Python 기반 빌드입니다.
+[소스](source/README.md) · [빌드 도구](tools/README.md) · [테스트](tests/README.md) · [분석 기록](analysis/README.md) · [전체 문서](docs/README.md)
 
-이 빌드는 사용자가 제공한 원본 D88과 `KANJI1.ROM`을 읽고, 검토된 원천 자료를 원본 이미지에 적용합니다. 타이틀 로고는 `source/GFX/`의 PNG를 실제 입력으로 읽어 PC-88 061F/05CE 형식으로 재인코딩하고, 나머지 직접 패치 영역은 확정 바이트 표를 사용합니다. 디스크 섹터의 payload만 수정합니다.
+## 빌드
 
-분석한 원본 이미지의 정보는 `source/media/d88-layout.json`, `KANJI1.ROM`은 `source/media/kanji1-layout.json`의 레이아웃을 확인하세요.
+Windows에서 Python 3.11 이상과 [WLA-DX 10.8](tools/wla_dx_v10.8/)의 `wla-z80.exe`, `wlalink.exe`를 사용한다. 원본 디스크 A를 `import/`에 넣고 프로젝트 루트에서 실행한다.
 
-## 빌드 구성
-
-- `analysis/`: 분석 근거 장부와 디버거 관찰 자료
-- `source/`: 원문·한글 번역·제어 토큰·직접 바이트·로고 PNG 및 로고 빌드 설정·KANJI1 글리프 원천표
-- `tools/valis_rebuild/`: D88 처리기, 원본 바이트 검사기, 매니페스트 기반 로고 PNG 인코더, 직접 기록기, ROM·IPS 생성기 ([도구 안내](tools/README.md))
-- `tests/`: 소스·구조·직렬화·통합 검증 ([테스트 안내](tests/README.md))
-- `docs/`: 작업 문서
-
-## 빌드 원칙
-
-```text
-분석 근거와 디버거 확인
-        ↓ 수동 검토
-확정된 원문·한글 번역·토큰·직접 바이트 표·로고 PNG와 source-map 설정
-        ↓ 원본 바이트 대조와 로고 PNG 인코딩
-원본 D88/ROM 복사본에 기록
-        ↓ 구조·해시·테스트 검증
-재현된 D88/ROM과 각각의 IPS
+```powershell
+python -m tools.valis_rebuild build --d88 import
 ```
+
+| 산출물 | 사용 방법 |
+|---|---|
+| `output/valis_disk_a_V.103.d88` | 드라이브 1에 장착 |
+| `output/valis_disk_a_V.103.ips` | 원본 디스크 A에 적용 |
 
 ## 실행
 
-저장소 루트에서 실행합니다.
+드라이브 1에 한글판 디스크 A, 드라이브 2에 원본 디스크 B를 장착한다. 에뮬레이터에는 원본 KANJI1.ROM을 사용한다. [실행 설정](analysis/ramfont.md#실행-설정)
 
-```console
-python -m tools.valis_rebuild source-lint
-python -m tools.valis_rebuild text-lint
+## 검증
+
+```powershell
+python -m tools.valis_rebuild verify --d88 "output/valis_disk_a_V.103.d88"
 python -m unittest discover -s tests -v
 ```
 
-입력은 레이아웃에 기록된 크기와 SHA-256으로 검증합니다.
+[기준 해시](source/release-baseline.json) · [실행 검증 기록](analysis/ramfont.md)
 
-```console
-python -m tools.valis_rebuild build --d88 import --rom import
-```
+## 편집
 
-로고를 바꾸려면 `source/GFX/`의 해당 PNG를 흑백 픽셀로 편집한 뒤 같은 빌드 명령을 실행합니다. 빌더는 `source/tables/logo/source-map.csv`에서 이미지 경로, 그룹, plane, RAM 주소·길이, 해상도, 인코더를 읽고 PNG 여섯 장을 매번 인코딩합니다. 로고별 파일 역할과 영역은 [`source/tables/logo/README.md`](source/tables/logo/README.md)를 참고하세요.
-
-원본 KANJI1 ROM이 들어 있는 `import/` 폴더를 지정해 글리프 ROM만 만들 수도 있습니다.
-
-```console
-python -m tools.valis_rebuild build-rom --rom import
-```
-
-KANJI1 ROM에 476개 글리프를 적용합니다.
-
-출력을 검증합니다.
-
-```console
-python -m tools.valis_rebuild verify --d88 output --rom output
-```
-
-결과를 기준 파일과 대조합니다.
-
-```console
-python -m tools.valis_rebuild compare --built output --reference 결과 --fail-on-diff
-```
-
-결과 D88·KANJI1 ROM과 각 원본용 IPS 패치는 `output/`에 생성됩니다.
-
-## 문서
-
-- [빌드 전수 검수](docs/build-audit.md)
-- [직접 바이너리 재현 빌드 안내서](docs/direct-binary-build.md)
-- [분석 근거와 빌드 소스 대응표](docs/evidence-and-source-map.md)
-- [재현 빌드 검증 절차](docs/reproducibility.md)
+- [대사·엔딩·게임오버·오류창](source/asm/README.md) · [글리프](source/kanji/) · [로고 PNG](source/tables/logo/README.md)
+- [자원표](source/asm/resources.asm) · [RAM 적재 주소](source/asm/layout.asm) · [명령과 제어 코드](source/asm/commands.asm)
 
 ## 라이선스
 

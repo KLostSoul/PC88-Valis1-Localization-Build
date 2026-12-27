@@ -1,4 +1,4 @@
-"""수동 검토 자료를 사용하는 안전한 단계형 재현 빌드 CLI."""
+"""Disk A RAM-font build and verification."""
 
 from __future__ import annotations
 
@@ -11,10 +11,7 @@ import tempfile
 from .d88 import D88Image
 from .errors import BuildError
 from .ips import apply_ips
-from .pipeline import build_disk, build_kanji
-from .outputs import publish_outputs as _publish_outputs
-from .source_gate import lint_all
-from .text_sources import lint_text_sources
+from .pipeline import build_disk
 
 
 def repo_root() -> Path:
@@ -31,11 +28,11 @@ def _sha256(path: Path) -> str:
 
 
 def _resolve_hashed_input(path: Path, *, expected_hash: str, expected_size: int,
-                          label: str, suffix: str, allow_hash_mismatch: bool = False) -> Path:
+                          label: str, suffix: str) -> Path:
     """Accept a file path or locate one matching input in a directory by content hash."""
     path = path.resolve()
     if path.is_file():
-        if path.stat().st_size != expected_size or (not allow_hash_mismatch and _sha256(path) != expected_hash):
+        if path.stat().st_size != expected_size or _sha256(path) != expected_hash:
             raise BuildError(f"{label}가 기준 크기·SHA-256과 다릅니다: {path}")
         return path
     if not path.is_dir():
@@ -76,20 +73,6 @@ def _resolve_unique_file(path: Path, *, label: str, suffix: str) -> Path:
     return candidates[0]
 
 
-def command_source_lint(args: argparse.Namespace) -> dict:
-    result = {"command": "source-lint", **lint_all(repo_root())}
-    if result["status"] != "OK":
-        raise BuildError(json.dumps(result, ensure_ascii=False))
-    return result
-
-
-def command_text_lint(args: argparse.Namespace) -> dict:
-    result = {"command": "text-lint", **lint_text_sources(repo_root())}
-    if result["status"] != "OK":
-        raise BuildError(json.dumps(result, ensure_ascii=False))
-    return result
-
-
 def command_export_original(args: argparse.Namespace) -> dict:
     baseline = json.loads((repo_root() / "source/release-baseline.json").read_text(encoding="utf-8"))
     source = _resolve_hashed_input(
@@ -120,56 +103,7 @@ def command_build_d88(args: argparse.Namespace) -> dict:
         Path(args.d88), expected_hash=baseline["input"]["d88_sha256"],
         expected_size=baseline["input"]["d88_size"], label="D88", suffix=".d88",
     )
-    return {"command": "build-d88", **build_disk(root, source, Path(args.out).resolve())}
-
-
-def command_build_rom(args: argparse.Namespace) -> dict:
-    root = repo_root()
-    baseline = json.loads((root / "source/release-baseline.json").read_text(encoding="utf-8"))
-    source = _resolve_hashed_input(
-        Path(args.rom), expected_hash=baseline["input"]["kanji1_sha256"],
-        expected_size=baseline["input"]["kanji1_size"], label="KANJI1 ROM", suffix=".rom",
-        allow_hash_mismatch=args.allow_input_hash_mismatch,
-    )
-    return {
-        "command": "build-rom",
-        **build_kanji(
-            root,
-            source,
-            Path(args.out).resolve(),
-            allow_input_hash_mismatch=args.allow_input_hash_mismatch,
-        ),
-    }
-
-
-def command_build(args: argparse.Namespace) -> dict:
-    root = repo_root()
-    baseline = json.loads((root / "source/release-baseline.json").read_text(encoding="utf-8"))
-    d88_source = _resolve_hashed_input(
-        Path(args.d88), expected_hash=baseline["input"]["d88_sha256"],
-        expected_size=baseline["input"]["d88_size"], label="D88", suffix=".d88",
-    )
-    rom_source = _resolve_hashed_input(
-        Path(args.rom), expected_hash=baseline["input"]["kanji1_sha256"],
-        expected_size=baseline["input"]["kanji1_size"], label="KANJI1 ROM", suffix=".rom",
-    )
-    output = Path(args.out).resolve()
-    # Complete both builds before publishing either output.
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".valis-build-", dir=output.parent) as directory:
-        staging = Path(directory)
-        disk = build_disk(root, d88_source, staging)
-        kanji = build_kanji(root, rom_source, staging)
-        output.mkdir(parents=True, exist_ok=True)
-        _publish_outputs((disk, kanji), output, {d88_source, rom_source})
-    result = {
-        "command": "build",
-        "d88": disk,
-        "kanji1": kanji,
-        "output": str(output),
-        "status": "OK",
-    }
-    return result
+    return {"command": getattr(args, "command", "build"), **build_disk(root, source, Path(args.out).resolve())}
 
 
 def _verify_ips(image_path: Path, original_path: Path, *, required: bool) -> dict | None:
@@ -190,7 +124,7 @@ def command_verify(args: argparse.Namespace) -> dict:
     baseline = json.loads((root / "source/release-baseline.json").read_text(encoding="utf-8"))
     source = _resolve_unique_file(Path(args.d88), label="D88 output", suffix=".d88")
     image = D88Image.read(source)
-    result = {"command": "verify", "path": str(source), "sha256": image.sha256(),
+    result = {"command": "verify", "release": baseline["release"], "path": str(source), "sha256": image.sha256(),
               "size": len(image.data), "sector_count": len(image.sectors),
               "flat_payload_size": len(image.flatten_payload()), "status": "OK"}
     original_d88 = _resolve_hashed_input(
@@ -205,40 +139,14 @@ def command_verify(args: argparse.Namespace) -> dict:
     disk_ips = _verify_ips(source, original_d88, required=Path(args.d88).is_dir())
     if disk_ips is not None:
         result["ips"] = disk_ips
-    if args.rom:
-        rom = _resolve_unique_file(Path(args.rom), label="KANJI1 output", suffix=".rom")
-        rom_data = rom.read_bytes()
-        if len(rom_data) != 0x20000:
-            raise BuildError(f"KANJI1은 정확히 0x20000바이트여야 합니다. 현재 크기: {len(rom_data):#x}")
-        result["kanji1"] = {
-            "path": str(rom),
-            "sha256": _sha256(rom),
-            "size": len(rom_data),
-        }
-        original_rom = _resolve_hashed_input(
-            Path(args.original_rom), expected_hash=baseline["input"]["kanji1_sha256"],
-            expected_size=baseline["input"]["kanji1_size"], label="original KANJI1", suffix=".rom",
-        )
-        with tempfile.TemporaryDirectory(prefix="valis-verify-") as directory:
-            expected = build_kanji(root, original_rom, Path(directory))
-            if result["kanji1"]["sha256"] != expected["output"]["sha256"]:
-                raise BuildError("KANJI1 출력이 현재 소스의 빌드 결과와 다릅니다")
-        result["kanji1"]["matches_current_source"] = True
-        rom_ips = _verify_ips(rom, original_rom, required=Path(args.rom).is_dir())
-        if rom_ips is not None:
-            result["kanji1"]["ips"] = rom_ips
     if args.report:
         _write_json(Path(args.report).resolve(), result)
     return result
 
 
 def command_compare(args: argparse.Namespace) -> dict:
-    baseline = json.loads((repo_root() / "source/release-baseline.json").read_text(encoding="utf-8"))
     built = _resolve_unique_file(Path(args.built), label="built D88", suffix=".d88")
-    reference = _resolve_hashed_input(
-        Path(args.reference), expected_hash=baseline["output"]["d88_sha256"],
-        expected_size=baseline["output"]["d88_size"], label="reference D88", suffix=".d88",
-    )
+    reference = _resolve_unique_file(Path(args.reference), label="reference D88", suffix=".d88")
     built_image = D88Image.read(built)
     reference_image = D88Image.read(reference)
     if len(built_image.data) != len(reference_image.data):
@@ -257,40 +165,22 @@ def command_compare(args: argparse.Namespace) -> dict:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="valis-rebuild",
-        description="검토된 원천과 로고 PNG를 원본 D88/ROM에 반영하는 한국어 한글패치 재현 빌드 도구",
+        description="바리스 1 디스크 A RAM 한글판",
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    lint = sub.add_parser("source-lint", help="확정 소스·근거·릴리스·로고 PNG 설정 검사")
-    lint.set_defaults(handler=command_source_lint)
-    text_lint = sub.add_parser("text-lint", help="원문·한글 번역·토큰 행 검사")
-    text_lint.set_defaults(handler=command_text_lint)
     export = sub.add_parser("export-original", help="원본 D88 구조를 읽기 전용으로 내보내기")
     export.add_argument("--d88", required=True, help="원본 D88 파일 또는 SHA-256으로 찾을 후보 폴더")
     export.add_argument("--out", default="build/export-original", help="구조 보고서 출력 디렉터리")
     export.set_defaults(handler=command_export_original)
-    build_d88 = sub.add_parser("build-d88", help="원본 D88에 확정 raw 변경과 GFX 로고 PNG 반영")
+    build_d88 = sub.add_parser("build", aliases=["build-d88"], help="디스크 A 한글판과 IPS 생성")
     build_d88.add_argument("--d88", required=True, help="원본 D88 파일 또는 SHA-256으로 찾을 후보 폴더")
     build_d88.add_argument("--out", default="output", help="출력 디렉터리")
+    build_d88.add_argument("--ram-font", action="store_true", help=argparse.SUPPRESS)
     build_d88.set_defaults(handler=command_build_d88)
-    build_rom = sub.add_parser("build-rom", help="확정된 476개 글리프로 KANJI1 ROM 생성")
-    build_rom.add_argument("--rom", required=True, help="원본 KANJI1 ROM 파일 또는 SHA-256으로 찾을 후보 폴더")
-    build_rom.add_argument("--out", default="output", help="출력 디렉터리")
-    build_rom.add_argument(
-        "--allow-input-hash-mismatch",
-        action="store_true",
-        help="직접 ROM 파일을 지정했을 때 기준 해시가 다른 입력도 허용하고 결과 보고서에 차이를 기록",
-    )
-    build_rom.set_defaults(handler=command_build_rom)
-    build = sub.add_parser("build", help="D88·KANJI1 ROM과 IPS 패치를 함께 빌드")
-    build.add_argument("--d88", required=True, help="원본 D88 파일 또는 SHA-256으로 찾을 후보 폴더")
-    build.add_argument("--rom", required=True, help="원본 KANJI1 ROM 파일 또는 SHA-256으로 찾을 후보 폴더")
-    build.add_argument("--out", default="output", help="출력 디렉터리")
-    build.set_defaults(handler=command_build)
-    verify = sub.add_parser("verify", help="출력 D88/ROM과 IPS 재적용 검증")
+    verify = sub.add_parser("verify", help="출력 D88과 IPS 재적용 검증")
     verify.add_argument("--d88", required=True, help="검증할 D88 경로")
-    verify.add_argument("--rom", help="검증할 KANJI1 ROM 경로")
+    verify.add_argument("--ram-font", action="store_true", help=argparse.SUPPRESS)
     verify.add_argument("--original-d88", default="import", help="검증에 사용할 원본 D88 입력")
-    verify.add_argument("--original-rom", default="import", help="검증에 사용할 원본 KANJI1 입력")
     verify.add_argument("--report", help="검증 보고서 JSON 경로")
     verify.set_defaults(handler=command_verify)
     compare = sub.add_parser("compare", help="로컬 비교용 완료본과 바이트 차이 확인")

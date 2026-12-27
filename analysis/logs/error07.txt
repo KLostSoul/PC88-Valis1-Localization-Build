@@ -1,0 +1,45 @@
+error 3405 rows 352 rom 192
+return 3452
+stage 3923 pc E579
+
+start 1 frame 818 stage 01
+event 1 frame 3238 tokens 678 rows 8640 rom 3248 hash 91B6D92F
+exit 3926 02
+received 3932 02
+arena 1 4970
+boss 1 5167 count 1
+win 1 5531 stage 02
+start 2 frame 5645 stage 03
+event 2 frame 8639 tokens 1654 rows 23536 rom 7856 hash 62334A00
+exit 9307 04
+exit 9383 04
+received 9392 04
+arena 2 10443
+boss 2 10650 count 1
+win 2 11026 stage 04
+start 3 frame 11163 stage 05
+event 3 frame 13411 tokens 985 rows 14176 rom 4512 hash 00FB1DE6
+exit 14077 06
+exit 14151 06
+received 14157 06
+arena 3 15226
+boss 3 15460 count 1
+win 3 15844 stage 06
+start 4 frame 15963 stage 07
+event 4 frame 17862 tokens 812 rows 10992 rom 3952 hash 5B8ACE38
+exit 18571 08
+exit 18645 08
+received 18651 08
+arena 4 19735
+boss 4 19955 count 1
+win 4 20249 stage 08
+start 5 frame 20403 stage 09
+event 5 frame 24691 tokens 1382 rows 18608 rom 7456 hash 5152B804
+exit 25404 0A
+exit 25481 0A
+received 25488 0A
+arena 5 26581
+boss 5 26804 count 1
+win 5 27330 stage 0A
+start 6 frame 27420 stage FF
+event 6 frame 28520 tokens 412 rows 5824 rom 2048 hash 12C0E54D

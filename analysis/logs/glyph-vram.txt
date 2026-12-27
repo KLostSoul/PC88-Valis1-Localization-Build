@@ -1,0 +1,18 @@
+start 816 5142
+first DE=3C30 BC=0008 HL=EBD0
+event 1 frame 3121 tokens 678 rows 8640 diff 17210 changed 4425 inside 0 errors 0 bad 0
+start 836 5244
+first DE=3980 BC=0008 HL=EBD0
+event 2 frame 3717 tokens 1654 rows 23536 diff 46898 changed 12649 inside 0 errors 0 bad 0
+start 836 5344
+first DE=1260 BC=0000 HL=EBD0
+event 3 frame 2962 tokens 985 rows 14176 diff 28244 changed 7749 inside 0 errors 0 bad 0
+start 816 5442
+first DE=31A0 BC=000A HL=EBD0
+event 4 frame 2602 tokens 812 rows 10992 diff 21906 changed 5674 inside 0 errors 0 bad 0
+start 837 5544
+first DE=2E20 BC=0000 HL=EBD0
+event 5 frame 4920 tokens 1382 rows 18608 diff 37088 changed 9289 inside 0 errors 0 bad 0
+start 816 FF42
+first DE=DE90 BC=0008 HL=EBD0
+event 6 frame 1888 tokens 412 rows 5824 diff 11598 changed 3060 inside 0 errors 0 bad 0

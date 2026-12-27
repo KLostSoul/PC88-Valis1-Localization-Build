@@ -1,6 +1,6 @@
 """D88 parser and fixed-layout serializer.
 
-The image is never flattened for writing.  Event maps in this project refer
+The image is never flattened for writing.  Logo mappings refer
 to D88 *sector data offsets*, so sector headers and inter-sector gaps remain
 untouched while a write is explicitly routed into sector payload bytes.
 """

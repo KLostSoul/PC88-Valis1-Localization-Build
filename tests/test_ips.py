@@ -91,7 +91,7 @@ class ArtifactFailureTests(unittest.TestCase):
             self.assertEqual(set(root.iterdir()), {source, output})
 
     def test_all_four_outputs_restore_on_each_publication_failure(self):
-        names = ("disk.d88", "disk.ips", "kanji.rom", "kanji.ips")
+        names = ("disk.d88", "disk.ips", "second.d88", "second.ips")
         for existing in (False, True):
             for failed in names:
                 with self.subTest(failed=failed, existing=existing), tempfile.TemporaryDirectory() as directory:

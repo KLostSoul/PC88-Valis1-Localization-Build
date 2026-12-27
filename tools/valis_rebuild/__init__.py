@@ -1,4 +1,4 @@
-"""Strict, source-first PC-88 Valis reconstruction primitives."""
+"""PC-88 Valis Disk A localization with WLA-DX and RAM glyphs."""
 
 from .errors import BuildError
 

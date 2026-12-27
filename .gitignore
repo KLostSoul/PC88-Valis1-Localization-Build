@@ -21,3 +21,14 @@ output/*
 *.log
 __pycache__/
 .pytest_cache/
+
+# Local development and emulator fixtures
+/archive/
+/docs/superpowers/plans/
+/analysis/pc88-rea-requests.md
+/analysis/screens/
+/tools/lua/
+/tools/wla_dx_v10.8/wla-ez80.exe
+/tools/wla_dx_v10.8/wla-z80n.exe
+/test-valis.bat
+/disk/
