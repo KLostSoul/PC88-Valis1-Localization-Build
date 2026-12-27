@@ -1,33 +1,21 @@
-# 타이틀 로고 입력과 빌드
+# 타이틀 로고 편집
 
-## 실제 이미지 입력
+1. [source/GFX](../../GFX/)에서 아래 표에 해당하는 PNG를 엽니다.
+2. 파일명과 해상도를 유지하고 검정과 흰색만 사용합니다. 안티앨리어싱과 투명도를 끄고 흑백 1비트 PNG로 저장합니다.
+3. [빌드](../../../README.md#빌드) 후 타이틀에서 로고가 움직이는 과정과 최종 위치를 확인합니다.
 
-로고 이미지는 `source/GFX/`의 PNG 6개다. PNG 편집 뒤 경로, 해상도, 위치를 유지하고
-흑백 1비트 픽셀로 저장한다. 회색, 안티앨리어싱,
-투명 픽셀은 허용하지 않는다.
+| 화면 | 이미지 | 해상도 | RAM 시작 | 압축 한도 | 인코더 |
+|---|---|---|---|---:|---|
+| VALIS | [빨간 본체](../../GFX/VALIS_5D_red_body_640x119_EDIT_1x.png), [그림자 마스크](../../GFX/VALIS_5E_black_shadow_mask_640x119_EDIT_1x.png) | 640×119 | 2800h | 6,503바이트 | 061F |
+| 몽환 이동 | [이동용 열 데이터](../../GFX/MUGEN_MOVEMENT_05CE_columns_520x24_EDIT_1x.png) | 520×24 | 4167h | 670바이트 | 05CE |
+| 몽환 정지 | [5C](../../GFX/MUGEN_FINAL_5C_200x24_EDIT_1x.png), [5D](../../GFX/MUGEN_FINAL_5D_200x24_EDIT_1x.png), [5E](../../GFX/MUGEN_FINAL_5E_200x24_EDIT_1x.png) | 200×24 | 4405h | 990바이트 | 061F |
 
-`source-map.csv`는 빌드가 읽는 로고 설정표이자 이미지 입력과 게임 메모리 영역의
-연결 정보다. 각 행은 PNG 경로, 그룹명, plane, RAM 시작 주소, 압축 source 길이,
-가로·세로 픽셀, 061F/05CE 인코더, 기준 픽셀 SHA-256을 지정한다. 빌더는 이 표에서
-그룹과 영역을 구성하므로 같은 값을 Python 코드에 별도로 하드코딩하지 않는다.
-기준 픽셀 해시는 각 PNG의 기준 이미지 여부를 기록한다.
+## 인코딩과 검증
 
-## 빌드 동작
+빌드할 때마다 PNG 6장을 읽어 세 그룹을 모두 인코딩합니다. 각 그룹을 다시 풀어 픽셀과 저장 길이를 확인한 뒤 디스크 A에 기록합니다. 압축 한도를 넘으면 해당 그룹의 픽셀 패턴을 단순화합니다.
 
-`python -m tools.valis_rebuild build --d88 import`는 매번 PNG 여섯 장을 읽어 모든 그룹을 061F 또는 05CE
-source stream으로 인코딩한다. 디코딩 roundtrip과 원래 source 영역 길이를 확인한 뒤
-`ram-to-raw-map.csv`의 검증된 D88 payload 위치에 기록한다.
+[영역 설정표](source-map.csv)는 PNG 경로, 그룹, 평면, RAM 주소, 길이, 해상도, 인코더와 기준 픽셀 해시를 담습니다. [디스크 위치표](ram-to-raw-map.csv)는 RAM 주소와 디스크의 기록 위치를 연결합니다.
 
-| 그룹 | 이미지 | plane | 영역 | 인코더 |
-|---|---|---|---|---|
-| `valis_logo` | `VALIS_5D_red_body_640x119_EDIT_1x.png`, `VALIS_5E_black_shadow_mask_640x119_EDIT_1x.png` | 5D, 5E | `0x2800`, 6,503 bytes | 061F, 640×119 |
-| `mugen_movement` | `MUGEN_MOVEMENT_05CE_columns_520x24_EDIT_1x.png` | column | `0x4167`, 670 bytes | 05CE, 520×24 |
-| `mugen_final` | `MUGEN_FINAL_5C_200x24_EDIT_1x.png`, `MUGEN_FINAL_5D_200x24_EDIT_1x.png`, `MUGEN_FINAL_5E_200x24_EDIT_1x.png` | 5C, 5D, 5E | `0x4405`, 990 bytes | 061F, 200×24 |
+## 분석 자료
 
-## 파일 역할
-
-- `source-map.csv`: 빌드 설정과 PNG·plane·RAM source 영역 연결
-- `ram-to-raw-map.csv`: source RAM 주소와 D88 payload 간 역매핑 및 원본 바이트 가드
-- `valis-call-map.csv`, `mugen-fixed-call-map.csv`, `mugen-movement-call-map.csv`: 인코더 분석 근거이며 런타임 빌드 입력은 아님
-- `report.json`: 소스 표·PNG·역매핑 검수 기록
-- `source/GFX/*.png`: 저장소에 포함되는 편집 가능 빌드 입력
+[VALIS](valis-call-map.csv), [몽환 이동](mugen-movement-call-map.csv), [몽환 정지](mugen-fixed-call-map.csv) 호출표에서 그룹별 처리 순서를 확인할 수 있습니다. [검수 기록](report.json)에 설정표와 이미지 대조 결과를 정리했습니다.

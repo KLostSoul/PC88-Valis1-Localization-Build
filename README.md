@@ -1,53 +1,50 @@
 # PC-88 몽환전사 바리스 1 한글 패치 V.103
 
-원본 디스크 A에서 한글판 D88과 IPS를 만든다. 한글 476자는 디스크 A에 저장하고 장면마다 필요한 글리프를 RAM에 불러온다.
+원본 디스크 A로 한글판 D88과 IPS 패치를 만듭니다. 한글 476자는 디스크 A에 저장하고 장면마다 필요한 글자만 RAM으로 불러옵니다. 디스크 B와 KANJI1 ROM은 원본 그대로 사용합니다.
 
 <p align="center">
-  <img src="image/Mugen_Senshi_Valis_Disk_A(K)0000.png">
-
+  <img src="image/Mugen_Senshi_Valis_Disk_A(K)0000.png" alt="몽환전사 바리스 한글판 타이틀 화면">
 </p>
-[소스](source/README.md) · [빌드 도구](tools/README.md) · [테스트](tests/README.md) · [분석 기록](analysis/README.md) · [전체 문서](docs/README.md)
 
 ## 빌드
 
-Windows에서 Python 3.11 이상과 [WLA-DX 10.8](tools/wla_dx_v10.8/)의 `wla-z80.exe`, `wlalink.exe`를 사용한다. 원본 디스크 A를 `import/`에 넣고 프로젝트 루트에서 실행한다.
+1. Windows에 Python 3.11 이상을 설치합니다. [WLA-DX 10.8](tools/wla_dx_v10.8/)은 저장소에 포함되어 있습니다.
+2. 저장소 루트의 `import/`에 원본 디스크 A를 넣습니다.
+3. 저장소 루트에서 PowerShell을 열고 실행합니다.
 
 ```powershell
 python -m tools.valis_rebuild build --d88 import
 ```
 
-| 산출물 | 사용 방법 |
+| 생성 파일 | 용도 |
 |---|---|
-| `output/valis_disk_a_V.103.d88` | 드라이브 1에 장착 |
-| `output/valis_disk_a_V.103.ips` | 원본 디스크 A에 적용 |
+| `output/valis_disk_a_V.103.d88` | 에뮬레이터에서 바로 실행할 한글판 디스크 A |
+| `output/valis_disk_a_V.103.ips` | 원본 디스크 A에 적용할 패치 |
 
 ## 실행
 
-드라이브 1에 한글판 디스크 A, 드라이브 2에 원본 디스크 B를 장착한다. 에뮬레이터에는 원본 KANJI1.ROM을 사용한다. [실행 설정](analysis/ramfont.md#실행-설정)
+드라이브 1에 한글판 디스크 A를, 드라이브 2에 원본 디스크 B를 넣습니다. QUASI88에서는 원본 `KANJI1.ROM`을 사용하고 V2 모드, 4 MHz, CPU 동기화 1, FDC 대기로 설정합니다.
 
-## 검증
+## 결과 확인
 
 ```powershell
-python -m tools.valis_rebuild verify --d88 "output/valis_disk_a_V.103.d88"
-python -m unittest discover -s tests -v
+python -m tools.valis_rebuild verify --d88 output
 ```
 
-[기준 해시](source/release-baseline.json) · [실행 검증 기록](analysis/ramfont.md)
+현재 소스로 다시 만든 디스크와 출력 D88을 비교하고, IPS를 원본에 적용해 같은 결과가 나오는지 확인합니다. [검증 결과와 오류 해결](docs/README.md)에서 항목별 판정 기준을 확인할 수 있습니다.
 
-## 편집
+## 편집과 개발
 
-- [대사·엔딩·게임오버·오류창](source/asm/README.md) · [글리프](source/kanji/) · [로고 PNG](source/tables/logo/README.md)
-- [자원표](source/asm/resources.asm) · [RAM 적재 주소](source/asm/layout.asm) · [명령과 제어 코드](source/asm/commands.asm)
+| 작업 | 안내 |
+|---|---|
+| 대사와 화면 편집 | [이벤트·엔딩·게임오버·오류창의 ASM 명령과 용량](source/asm/README.md) |
+| 글꼴과 타이틀 편집 | [16×16 한글 글리프](source/README.md#한글-글리프)와 [로고 PNG 6장](source/tables/logo/README.md) |
+| 빌드 도구 사용 | [명령별 옵션과 Python 모듈](tools/README.md) |
+| 변경 사항 검증 | [자동 테스트 실행 방법](tests/README.md) |
+| 게임 동작 확인 | [QUASI88 실행 기록과 메모리 분석](analysis/README.md) |
 
 ## 라이선스
 
-이 저장소의 자체 제작 코드, 빌드 스크립트와 테스트 코드는 [MIT License](LICENSE)로 배포합니다.
+자체 제작 코드, 빌드 스크립트와 테스트 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 재배포 시 저작권 고지와 라이선스 문구를 유지하세요.
 
-MIT License에 따라 사용·수정·재배포가 가능하며, 재배포 시에는 기존 저작권 고지와 라이선스 문구를 유지하면 됩니다.
-
-이 저장소에 포함된 분석 자료, 패치 데이터, 번역 및 기타 프로젝트 자료는 원작을 분석해 제작된 자료를 포함할 수 있습니다. 원작 게임의 프로그램, D88/ROM 내용, 원문 텍스트, 이미지, 음악, 캐릭터, 상표 등 제3자 저작물의 권리는 각 권리자에게 있습니다.
-
-이 저장소는 원본 상용 게임의 D88/ROM 이미지를 배포하지 않으며, 빌드에 필요한 원본 미디어는 사용자가 직접 준비해야 합니다.
-
-## 주의
-이 빌드는 비공식 한글 패치 빌드이며, 모든 권리는 각 권리자에게 있습니다.
+이 프로젝트는 비공식 한글 패치입니다. 번역과 분석 자료에 포함된 원작의 프로그램, 텍스트, 이미지, 음악, 캐릭터와 상표 등 제3자 저작물의 권리는 각 권리자에게 있습니다. 원본 디스크와 ROM은 직접 준비해야 합니다.

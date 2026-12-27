@@ -1,6 +1,6 @@
 # 바리스 1 이벤트 발화와 대기
 
-[기본 실행](tables/speech-normal.csv) · [스페이스 유지](tables/speech-held.csv) · [60프레임마다 전환](tables/speech-toggle.csv) · [포트 표본](logs/speech-ports.txt) · [ESC 일시정지](logs/speech-esc.txt)
+이벤트 대사의 발화 효과음과 문자별 대기 시간을 키 입력 조건별로 측정했다.
 
 ## 명령 해석
 
@@ -64,3 +64,13 @@ CSV 주소·lo·hi·keys는 16진수다. lo와 hi는 명령 선두 두 바이트
 | 반복 | 16,009 | 2,013 | 52 |
 
 기본 실행에서 하위 0 발화 2,008회는 S=2이면 1,807회 중 1,735회가 10프레임(범위 7–10), S=1이면 201회 중 192회가 9프레임(8–9)이었다. 하위 1 발화 5회는 이벤트 5의 A01D·A022·A027·A040·A045에서 각각 25프레임이었다. 하위 8은 2,258회 중 2,179회가 10프레임이었다. ASM 전환 시 하위 1과 부속 바이트, 공백 세 형식, 10 11 대기를 보존한다.
+
+## 측정 자료
+
+| 입력 조건 | 기록 |
+|---|---|
+| 스페이스 키를 누르지 않음 | [기본 속도](tables/speech-normal.csv) |
+| 스페이스 키를 계속 누름 | [유지](tables/speech-held.csv) |
+| 60프레임마다 누름과 해제를 반복 | [전환](tables/speech-toggle.csv) |
+| 발화 효과음 | [포트 출력](logs/speech-ports.txt) |
+| ESC 입력 | [일시정지](logs/speech-esc.txt) |

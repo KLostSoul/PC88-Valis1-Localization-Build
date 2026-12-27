@@ -1,6 +1,6 @@
 # 엔딩 내레이션과 제작진 출력
 
-[24구간 실행표](tables/ending-credits.csv) · [엔딩 스크립트](../source/asm/scripts/ending.asm)
+[엔딩 스크립트](../source/asm/scripts/ending.asm)의 24개 화면을 [실행표](tables/ending-credits.csv)와 대조했다.
 
 ## 적재와 실행
 
